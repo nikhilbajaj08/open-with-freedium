@@ -1,0 +1,13 @@
+{
+  "manifest_version": 3,
+  "name": "Open with Freedium",
+  "version": "1.2",
+  "description": "Open the current page, a link, or selected URL text in a new tab via Freedium. Hold F and click a link as a shortcut.",
+  "permissions": ["contextMenus", "tabs", "activeTab", "storage"],
+  "background": { "service_worker": "background.js" },
+  "content_scripts": [
+    { "matches": ["http://*/*", "https://*/*"], "js": ["content.js"], "run_at": "document_start" },
+    { "matches": ["https://gemini.google.com/*"], "js": ["gemini.js"], "run_at": "document_idle" }
+  ],
+  "action": { "default_title": "Open with Freedium" }
+}
